@@ -5,7 +5,7 @@ import { Slot } from 'radix-ui'
 import type { ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/cn'
 
-// PRYSM skin of the shared Button contract: same props and behaviour as the reference,
+// ORIEL skin of the shared Button contract: same props and behaviour as the reference,
 // different look. Variants map to the design file: solid ink pill, glass pill, text-only.
 const button = cva(
   [

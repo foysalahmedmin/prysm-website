@@ -13,10 +13,10 @@ export async function generateMetadata({ params }: ProductPageProps) {
   if (!product) return { title: 'Piece Not Found' }
 
   return {
-    title: `${product.name} — PRYSM`,
+    title: `${product.name} — ORIEL`,
     description: product.summary,
     openGraph: {
-      title: `${product.name} — PRYSM`,
+      title: `${product.name} — ORIEL`,
       description: product.summary,
       images: product.media[0]?.src ? [{ url: product.media[0].src }] : [],
     },

@@ -42,7 +42,7 @@ export function JournalView({ posts }: { posts: JournalPost[] }) {
       {/* Header */}
       <div className="mb-10 max-w-2xl md:mb-14">
         <h1 className="font-display text-3xl font-medium tracking-tight text-ink md:text-5xl">
-          The PRYSM Journal
+          The ORIEL Journal
         </h1>
         <p className="mt-3 max-w-2xl font-text text-base text-ink-soft">
           Explorations in optical textiles, architectural construction, and the philosophy of living

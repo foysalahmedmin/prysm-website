@@ -6,6 +6,11 @@ import { pages } from '@/content/pages'
 import { site } from '@/content/site'
 import { stores } from '@/content/stores'
 import type { ContentService } from '../types'
+import { featuredSlugs } from './local-catalog'
+import { localCatalog } from './local-catalog-data'
+
+// With only local products shown, the home rail's fixed store slugs would find nothing: use the local featured ones.
+const localRail = localCatalog.only ? featuredSlugs(localCatalog) : null
 
 export function createStaticContentService(): ContentService {
   return {
@@ -28,7 +33,9 @@ export function createStaticContentService(): ContentService {
       return stores
     },
     async getHome() {
-      return home
+      return localRail
+        ? { ...home, featuredRail: { ...home.featuredRail, productSlugs: localRail } }
+        : home
     },
     async getLookbook() {
       return lookbook

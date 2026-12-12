@@ -25,15 +25,15 @@ export interface GlassNavProps {
 
 const DEFAULT_LINKS: NavLink[] = [
   { href: '/new-arrivals', label: 'New in' },
-  { href: '/shop/clothing', label: 'Clothing' },
-  { href: '/shop/accessories', label: 'Accessories' },
-  { href: '/shop/jewelry', label: 'Jewelry' },
-  { href: '/lookbook', label: 'Lookbook' },
-  { href: '/journal', label: 'Journal' },
+  { href: '/collections/tops', label: 'Tops' },
+  { href: '/collections/dresses', label: 'Dresses' },
+  { href: '/collections/outerwear', label: 'Outerwear' },
+  { href: '/collections/bottoms', label: 'Bottoms' },
+  { href: '/collections/ethnic', label: 'Ethnic' },
 ]
 
 export function GlassNav({
-  brandName = 'PRYSM',
+  brandName = 'ORIEL',
   links = DEFAULT_LINKS,
   cartLabel = 'Bag',
   cartCount = 0,
@@ -171,13 +171,6 @@ export function GlassNav({
                     className="flex items-center gap-2 text-ink-soft hover:text-ink"
                   >
                     <User size={16} /> Account
-                  </Link>
-                  <Link
-                    href="/stores"
-                    onClick={() => setMenuOpen(false)}
-                    className="text-ink-faint hover:text-ink"
-                  >
-                    Stores
                   </Link>
                 </div>
               </div>

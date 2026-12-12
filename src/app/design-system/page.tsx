@@ -25,8 +25,8 @@ import {
 } from './interactive-demos'
 
 export const metadata: Metadata = {
-  title: 'Design System — PRYSM',
-  description: 'Living style guide for PRYSM.',
+  title: 'Design System — ORIEL',
+  description: 'Living style guide for ORIEL.',
   robots: { index: false, follow: false },
 }
 
@@ -111,7 +111,7 @@ export default function DesignSystemPage() {
       <LightField />
 
       <header className="border-b border-ink/10 pt-16 pb-8">
-        <p className="text-sm text-ink-soft">PRYSM · glass and hairline</p>
+        <p className="text-sm text-ink-soft">ORIEL · glass and hairline</p>
         <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
           Design system
         </h1>
@@ -319,7 +319,7 @@ export default function DesignSystemPage() {
           <div className={`${panel} space-y-4`}>
             <h3 className={caption}>Header bar</h3>
             <GlassNav
-              brandName="PRYSM"
+              brandName="ORIEL"
               links={[
                 { href: '/shop', label: 'Shop' },
                 { href: '/collections', label: 'Collections' },

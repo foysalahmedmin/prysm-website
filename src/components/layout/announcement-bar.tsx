@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { promoAttrs, promoLinks } from '@/integration/mirror-try/promo-links'
 
 export interface AnnouncementBarProps {
   message?: string
@@ -8,8 +9,11 @@ export interface AnnouncementBarProps {
   actionHref?: string
 }
 
+/** The strip above the nav: on Oriel it says this store runs on Mirror Try and links to it. */
 export function AnnouncementBar({
-  message = 'Free express delivery on orders over $150 · 30-day returns',
+  message = 'This demo store runs on Mirror Try: live virtual try-on for fashion stores.',
+  actionLabel = 'Add it to your store',
+  actionHref = promoLinks('banner').site,
 }: AnnouncementBarProps) {
   const [visible, setVisible] = useState(true)
 
@@ -22,7 +26,14 @@ export function AnnouncementBar({
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         <div className="flex-1 text-center font-medium">
-          <span>{message}</span>
+          <span>{message}</span>{' '}
+          <a
+            href={actionHref}
+            {...promoAttrs('banner', 'site')}
+            className="whitespace-nowrap underline underline-offset-2 transition-colors hover:text-on-brand/80"
+          >
+            {actionLabel} →
+          </a>
         </div>
         <button
           type="button"

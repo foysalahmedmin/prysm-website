@@ -42,7 +42,7 @@ export const faq: FaqItem[] = [
   {
     id: 'faq-shp-3',
     group: 'Shipping',
-    question: 'How is PRYSM packaging designed?',
+    question: 'How is ORIEL packaging designed?',
     answer:
       'Every piece is folded in acid-free tissue, enclosed within a reusable 100% organic cotton dust shroud, and presented in a recyclable rigid slide box sealed with tamper-evident paper tape.',
   },
@@ -74,14 +74,14 @@ export const faq: FaqItem[] = [
   {
     id: 'faq-siz-1',
     group: 'Sizing',
-    question: 'How does PRYSM tailoring fit compared to standard sizing?',
+    question: 'How does ORIEL tailoring fit compared to standard sizing?',
     answer:
       'Our tailored jackets and blazers feature architectural shoulders with contemporary ease through the waist. We recommend taking your true chest size or referring to our flat centimeter size chart.',
   },
   {
     id: 'faq-siz-2',
     group: 'Sizing',
-    question: 'Can PRYSM trousers be lengthened or hemmed?',
+    question: 'Can ORIEL trousers be lengthened or hemmed?',
     answer:
       'Yes. All trousers are finished with a blind hem containing a 5cm interior fabric allowance, allowing our private store tailors or your local tailor to easily alter length.',
   },

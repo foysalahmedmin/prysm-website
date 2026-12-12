@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowRight } from '@/components/icons'
+import { promoAttrs, promoLinks } from '@/integration/mirror-try/promo-links'
 import { useToast } from '@/stores/toast-store'
 
 export function Footer() {
@@ -17,7 +18,7 @@ export function Footer() {
       return
     }
     setSubmitted(true)
-    showToast({ message: 'Thank you for subscribing to PRYSM edits.', type: 'success' })
+    showToast({ message: 'Thank you for subscribing to ORIEL edits.', type: 'success' })
     setEmail('')
   }
 
@@ -28,11 +29,11 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-2">
             <Link href="/" className="font-display text-2xl font-medium text-ink">
-              PRYSM
+              ORIEL
             </Link>
             <p className="max-w-sm font-text text-sm text-ink-soft">
-              Dress for the light. Prismatic optics, structural tailoring, and engineered modern
-              luxury.
+              A demo store for Mirror Try: every piece has a Try on button that shows it on you,
+              live.
             </p>
             <div className="pt-4 text-xs text-ink-faint tabular-nums">
               Currency: USD ($) · Worldwide Express Available
@@ -52,37 +53,48 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/shop/clothing"
-                  className="text-ink-soft transition-colors hover:text-ink"
-                >
-                  Clothing
+                <Link href="/shop" className="text-ink-soft transition-colors hover:text-ink">
+                  All pieces
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/shop/accessories"
+                  href="/collections/tops"
                   className="text-ink-soft transition-colors hover:text-ink"
                 >
-                  Accessories
+                  Tops
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/shop/jewelry"
+                  href="/collections/dresses"
                   className="text-ink-soft transition-colors hover:text-ink"
                 >
-                  Jewelry
+                  Dresses
                 </Link>
               </li>
               <li>
-                <Link href="/lookbook" className="text-ink-soft transition-colors hover:text-ink">
-                  Lookbook
+                <Link
+                  href="/collections/outerwear"
+                  className="text-ink-soft transition-colors hover:text-ink"
+                >
+                  Outerwear
                 </Link>
               </li>
               <li>
-                <Link href="/sale" className="text-danger transition-colors hover:text-danger/80">
-                  Sale Edits
+                <Link
+                  href="/collections/bottoms"
+                  className="text-ink-soft transition-colors hover:text-ink"
+                >
+                  Bottoms
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/collections/ethnic"
+                  className="text-ink-soft transition-colors hover:text-ink"
+                >
+                  Ethnic
                 </Link>
               </li>
             </ul>
@@ -152,7 +164,7 @@ export function Footer() {
                 </button>
               </div>
               {submitted && (
-                <p className="text-xs text-success tabular-nums">Subscribed to PRYSM updates.</p>
+                <p className="text-xs text-success tabular-nums">Subscribed to ORIEL updates.</p>
               )}
             </form>
           </div>
@@ -160,16 +172,23 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-ink/10 pt-8 text-xs text-ink-faint tabular-nums sm:flex-row">
-          <div>© 2026 PRYSM Eyewear & Ready-to-Wear. All rights reserved.</div>
+          <div>
+            © 2026 ORIEL. A{' '}
+            <a
+              href={promoLinks('footer').site}
+              {...promoAttrs('footer', 'site')}
+              className="underline underline-offset-2 transition-colors hover:text-ink"
+            >
+              Mirror Try
+            </a>{' '}
+            demo store: no real orders are taken.
+          </div>
           <div className="flex gap-6">
             <Link href="/privacy" className="transition-colors hover:text-ink">
               Privacy Policy
             </Link>
             <Link href="/terms" className="transition-colors hover:text-ink">
               Terms of Service
-            </Link>
-            <Link href="/stores" className="transition-colors hover:text-ink">
-              Stores
             </Link>
           </div>
         </div>

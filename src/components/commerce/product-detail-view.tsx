@@ -201,7 +201,7 @@ export function ProductDetailView({
               className="text-xl font-medium"
             />
 
-            {product.rating ? (
+            {product.rating.count > 0 ? (
               <a
                 href="#reviews"
                 className="flex items-center gap-1.5 text-xs text-ink-soft tabular-nums transition hover:text-ink"

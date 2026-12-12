@@ -28,7 +28,7 @@ async function SearchContent({ searchParams }: SearchPageProps) {
   const title = searchQuery ? `Search: "${searchQuery}"` : 'Search'
   const description = searchQuery
     ? `Showing results for query "${searchQuery}". Use the filters below to refine your selection.`
-    : 'Enter keywords or apply filters to locate refractive pieces across the PRYSM catalog.'
+    : 'Enter keywords or apply filters to locate refractive pieces across the ORIEL catalog.'
 
   return (
     <Suspense fallback={<div className="min-h-[400px] animate-pulse rounded-md bg-surface" />}>

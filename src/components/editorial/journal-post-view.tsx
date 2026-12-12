@@ -107,7 +107,7 @@ export function JournalPostView({
             passive coverings and become dynamic lenses for light and posture.&rdquo;
           </p>
           <cite className="mt-3 block text-xs text-ink-faint not-italic tabular-nums">
-            — PRYSM Atelier Research Note
+            — ORIEL Atelier Research Note
           </cite>
         </blockquote>
       </div>

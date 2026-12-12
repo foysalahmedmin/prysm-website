@@ -5,7 +5,7 @@ import { NewsletterSection } from '@/components/commerce/newsletter-section'
 import { ArrowRight, Star } from '@/components/icons'
 import { Button } from '@/components/ui'
 import { OpenMirrorTry } from '@/integration/mirror-try'
-import { formatMoney, type JournalPost, type Product, type Review } from '@/domain'
+import { formatMoney, type Product, type Review } from '@/domain'
 import { Reveal } from '@/lib/motion'
 import { pageMetadata } from '@/lib/metadata'
 import { services } from '@/services'
@@ -58,22 +58,13 @@ function SectionHeading({
 }
 
 export default async function HomePage() {
-  const [home, lookbook] = await Promise.all([
-    services.content.getHome(),
-    services.content.getLookbook(),
-  ])
+  const home = await services.content.getHome()
 
   const featuredProducts = (
     await Promise.all(
       home.featuredRail.productSlugs.map((slug) => services.catalog.getProduct(slug)),
     )
   ).filter((p): p is Product => p !== null)
-
-  const teaserPosts = (
-    await Promise.all(
-      home.journalTeasers.postSlugs.map((slug) => services.content.getJournalPost(slug)),
-    )
-  ).filter((post): post is JournalPost => post !== null)
 
   const reviewPicks = (
     await Promise.all(
@@ -197,7 +188,7 @@ export default async function HomePage() {
                 className={idx === 0 ? 'md:col-span-6 md:row-span-2' : 'md:col-span-6'}
               >
                 <Link
-                  href={`/shop/${cat.slug}`}
+                  href={`/collections/${cat.slug}`}
                   className={`group relative block h-full overflow-hidden bg-canvas ${idx === 0 ? 'aspect-[4/5] md:aspect-auto md:min-h-[44rem]' : 'aspect-[16/10] md:aspect-auto md:min-h-[21.5rem]'}`}
                 >
                   <Image
@@ -228,81 +219,6 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
-
-      {/* Editorial: a dark band, picture on the left, copy on the right */}
-      <section aria-labelledby="editorial-heading" className="bg-ink text-on-brand">
-        <div className="grid md:grid-cols-2">
-          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[40rem]">
-            <Image
-              src={home.editorial.media.src}
-              alt={home.editorial.media.alt}
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <Reveal className="flex flex-col justify-center gap-6 px-6 py-14 md:px-14 md:py-20 lg:px-24">
-            <h2
-              id="editorial-heading"
-              className="font-display text-3xl leading-tight font-medium tracking-tight md:text-5xl"
-            >
-              {home.editorial.title}
-            </h2>
-            <blockquote className="max-w-md font-display text-xl leading-snug text-on-brand/90 md:text-2xl">
-              &ldquo;{home.editorial.quote}&rdquo;
-            </blockquote>
-            <p className="max-w-md text-sm leading-relaxed text-on-brand/65 md:text-base">
-              {home.editorial.body}
-            </p>
-            {home.editorial.cta ? (
-              <Link
-                href={home.editorial.cta.href}
-                className="group inline-flex w-fit items-center gap-2 border-b border-on-brand/60 pb-1 text-sm font-medium text-on-brand transition-colors hover:border-on-brand"
-              >
-                {home.editorial.cta.label}
-                <ArrowRight
-                  size={14}
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            ) : null}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Lookbook */}
-      <section aria-labelledby="lookbook-heading" className="page-container py-16 md:py-24">
-        <Reveal>
-          <SectionHeading
-            id="lookbook-heading"
-            title={lookbook.title}
-            subtitle={lookbook.season}
-            href="/lookbook"
-            hrefLabel="Open lookbook"
-          />
-        </Reveal>
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
-          {lookbook.looks.slice(0, 3).map((look, idx) => (
-            <Reveal as="li" key={look.id} delay={idx * 100}>
-              <Link href="/lookbook" className="group block">
-                <span className="relative block aspect-[3/4] overflow-hidden bg-canvas">
-                  <Image
-                    src={look.media.src}
-                    alt={look.media.alt}
-                    fill
-                    sizes="(min-width: 640px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
-                  />
-                </span>
-                <span className="mt-3 block text-sm font-medium text-ink">
-                  {look.title.replace(/^Look \d+\s*[—-]\s*/, '')}
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
 
       {/* Mirror Try: a real sequence, so the steps are numbered */}
       <section aria-labelledby="explainer-heading" className="border-y border-ink/10 bg-surface">
@@ -380,49 +296,6 @@ export default async function HomePage() {
           </ul>
         </section>
       ) : null}
-
-      {/* Journal */}
-      <section aria-labelledby="journal-heading" className="page-container py-16 md:py-24">
-        <Reveal>
-          <SectionHeading
-            id="journal-heading"
-            title={home.journalTeasers.title}
-            href="/journal"
-            hrefLabel="All stories"
-          />
-        </Reveal>
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {teaserPosts.map((post, idx) => (
-            <Reveal as="li" key={post.slug} delay={idx * 100}>
-              <Link
-                href={`/journal/${post.slug}`}
-                className="group block border border-ink/10 bg-surface"
-              >
-                <span className="relative block aspect-[16/10] overflow-hidden bg-canvas">
-                  <Image
-                    src={post.cover.src}
-                    alt={post.cover.alt}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
-                  />
-                </span>
-                <span className="block px-5 pt-5 pb-6">
-                  <span className="block text-xs text-ink-soft">
-                    {post.readingMinutes} min read
-                  </span>
-                  <span className="mt-2 block font-display text-xl leading-snug font-medium text-ink">
-                    {post.title}
-                  </span>
-                  <span className="mt-2 line-clamp-2 block text-sm text-ink-soft">
-                    {post.excerpt}
-                  </span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
 
       {/* The basics, stated once */}
       <section aria-label="Shipping, returns and payment" className="border-t border-ink/10">

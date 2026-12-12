@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: CollectionPageProps) {
   const coll = await services.catalog.getCollection(slug)
   if (!coll) return { title: 'Collection' }
   return {
-    title: `${coll.name} — PRYSM`,
+    title: `${coll.name} — ORIEL`,
     description: coll.description,
   }
 }

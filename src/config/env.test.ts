@@ -7,6 +7,7 @@ describe('parseEnv', () => {
       siteUrl: 'http://localhost:3001',
       dataSource: 'static',
       demoMode: true,
+      mirrorTry: null,
     })
   })
 
@@ -20,7 +21,21 @@ describe('parseEnv', () => {
       siteUrl: 'https://prysm.example.com',
       dataSource: 'api',
       demoMode: false,
+      mirrorTry: null,
     })
+  })
+
+  it('switches to the real Mirror Try widget when a store key is set', () => {
+    expect(parseEnv({ NEXT_PUBLIC_MIRRORTRY_KEY: 'mt_pub_demo' }).mirrorTry).toEqual({
+      key: 'mt_pub_demo',
+      platformUrl: 'https://app.mirrortry.com',
+    })
+    expect(
+      parseEnv({
+        NEXT_PUBLIC_MIRRORTRY_KEY: 'mt_pub_demo',
+        NEXT_PUBLIC_MIRRORTRY_URL: 'http://localhost:3100',
+      }).mirrorTry,
+    ).toEqual({ key: 'mt_pub_demo', platformUrl: 'http://localhost:3100' })
   })
 
   it('rejects an unknown data source', () => {

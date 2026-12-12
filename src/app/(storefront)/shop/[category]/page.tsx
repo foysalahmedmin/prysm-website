@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
   const cat = await services.catalog.getCategory(slug)
   if (!cat) return { title: 'Category' }
   return {
-    title: `${cat.name} — PRYSM`,
+    title: `${cat.name} — ORIEL`,
     description: cat.description,
   }
 }

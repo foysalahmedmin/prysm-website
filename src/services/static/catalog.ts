@@ -1,9 +1,17 @@
-import { categories } from '@/data/categories'
-import { collections } from '@/data/collections'
-import { products } from '@/data/products'
+import { categories as storeCategories } from '@/data/categories'
+import { collections as storeCollections } from '@/data/collections'
+import { products as storeProducts } from '@/data/products'
 import { reviews } from '@/data/reviews'
 import { listProducts } from '@/features/catalog/query'
 import type { CatalogService } from '../types'
+import { localCatalog } from './local-catalog-data'
+import { withLocalCatalog } from './local-catalog'
+
+const { products, categories, collections } = withLocalCatalog(
+  { products: storeProducts, categories: storeCategories, collections: storeCollections },
+  localCatalog,
+  { only: localCatalog.only },
+)
 
 export function createStaticCatalogService(): CatalogService {
   return {

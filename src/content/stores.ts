@@ -3,7 +3,7 @@ import type { Store } from '@/domain'
 export const stores: Store[] = [
   {
     id: 's-001',
-    name: 'PRYSM SoHo Flagship',
+    name: 'ORIEL SoHo Flagship',
     address: '482 Broome Street',
     city: 'New York, NY 10013',
     country: 'United States',
@@ -16,7 +16,7 @@ export const stores: Store[] = [
   },
   {
     id: 's-002',
-    name: 'PRYSM Le Marais Atelier',
+    name: 'ORIEL Le Marais Atelier',
     address: '28 Rue Vieille-du-Temple',
     city: '75004 Paris',
     country: 'France',
@@ -25,7 +25,7 @@ export const stores: Store[] = [
   },
   {
     id: 's-003',
-    name: 'PRYSM Aoyama Gallery',
+    name: 'ORIEL Aoyama Gallery',
     address: '5-7-22 Minamiaoyama, Minato-ku',
     city: 'Tokyo 107-0062',
     country: 'Japan',

@@ -7,7 +7,7 @@ const SECTIONS = [
   {
     heading: '1. Privacy Charter & Data Stewardship',
     content: [
-      'PRYSM Atelier values individual privacy as an essential luxury standard. This Privacy Policy details how we collect, safeguard, and process your personal data when navigating our digital atelier, engaging our virtual try-on technology, or commissioning garments.',
+      'ORIEL Atelier values individual privacy as an essential luxury standard. This Privacy Policy details how we collect, safeguard, and process your personal data when navigating our digital atelier, engaging our virtual try-on technology, or commissioning garments.',
       'We treat client information with absolute confidentiality. We never sell, lease, or monetize your personal identity, browsing analytics, or biometric try-on inputs to third-party data brokers.',
     ],
   },

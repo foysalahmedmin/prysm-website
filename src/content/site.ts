@@ -4,11 +4,11 @@ export const site: SiteContent = {
   announcement: 'Free standard shipping on orders over $150.',
   nav: [
     { label: 'New in', href: '/new-arrivals' },
-    { label: 'Clothing', href: '/shop/clothing' },
-    { label: 'Accessories', href: '/shop/accessories' },
-    { label: 'Jewelry', href: '/shop/jewelry' },
-    { label: 'Lookbook', href: '/lookbook' },
-    { label: 'Journal', href: '/journal' },
+    { label: 'Tops', href: '/collections/tops' },
+    { label: 'Dresses', href: '/collections/dresses' },
+    { label: 'Outerwear', href: '/collections/outerwear' },
+    { label: 'Bottoms', href: '/collections/bottoms' },
+    { label: 'Ethnic', href: '/collections/ethnic' },
   ],
   footer: {
     groups: [

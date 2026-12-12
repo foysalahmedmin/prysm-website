@@ -7,14 +7,14 @@ const SECTIONS = [
   {
     heading: '1. Storefront Terms & Demo Agreement',
     content: [
-      'Welcome to the PRYSM luxury atelier digital experience. By browsing our collections, utilizing the Mirror Try virtual chamber, or placing mock orders, you enter into this client agreement governed by these terms of service.',
+      'Welcome to the ORIEL luxury atelier digital experience. By browsing our collections, utilizing the Mirror Try virtual chamber, or placing mock orders, you enter into this client agreement governed by these terms of service.',
       'This website operates as a high-fidelity demonstration platform showcasing luxury apparel e-commerce architecture and dynamic virtual fitting integrations. Transactions simulated on this site do not result in monetary charges to actual financial instruments.',
     ],
   },
   {
     heading: '2. Intellectual Property & Optical Technology',
     content: [
-      'All textile imagery, garment designs, tailoring patterns, optical lens shaders, brand names, and software interfaces are the exclusive proprietary property of PRYSM Atelier and its licensors.',
+      'All textile imagery, garment designs, tailoring patterns, optical lens shaders, brand names, and software interfaces are the exclusive proprietary property of ORIEL Atelier and its licensors.',
       'Reproduction, scraping, decompilation, or unauthorized exploitation of our digital catalog or Mirror Try engine is strictly prohibited.',
     ],
   },

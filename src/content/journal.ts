@@ -15,7 +15,7 @@ export const journal: JournalPost[] = [
       height: 800,
     },
     body: [
-      'Finding the exact fit in structured luxury garments begins with understanding anatomical bone structure rather than standard vanity sizing. Because PRYSM tailoring balances architectural shoulders with fluid drapes through the waist, chest width and shoulder span dictate how a garment hangs.',
+      'Finding the exact fit in structured luxury garments begins with understanding anatomical bone structure rather than standard vanity sizing. Because ORIEL tailoring balances architectural shoulders with fluid drapes through the waist, chest width and shoulder span dictate how a garment hangs.',
       'To measure accurately, stand relaxed with your arms at your sides. Measure horizontally across the fullest point of your chest, ensuring the tape remains parallel to the floor. Next, locate the natural shoulder bone points across your upper back.',
       'Our virtual fitting chamber utilizes these measurements to simulate real-world textile tension. When trying on coats and blazers, the digital lens calculates the precise break point at your wrist, ensuring sleeve allowances accommodate layered knits seamlessly.',
     ],
@@ -34,7 +34,7 @@ export const journal: JournalPost[] = [
       height: 800,
     },
     body: [
-      'Traditional silk reflects light uniformly off flat woven planes. At PRYSM, our research atelier worked with specialist mills in Como to infuse high-twist mulberry filaments with microscopic optical silica spheres before spinning.',
+      'Traditional silk reflects light uniformly off flat woven planes. At ORIEL, our research atelier worked with specialist mills in Como to infuse high-twist mulberry filaments with microscopic optical silica spheres before spinning.',
       'The result is a cloth with zero static charge and an internal crystalline matrix. Rather than creating a garish surface shine, the fabric absorbs ambient sunlight and disperses it at slight prismatic angles as the body moves.',
       'In motion, garments cut from liquid silk mimic the fluid dynamics of mercury, flowing around the collarbone and hips while maintaining complete structural integrity across laser-bonded seams.',
     ],
@@ -92,7 +92,7 @@ export const journal: JournalPost[] = [
     },
     body: [
       'Grade-5 titanium (Ti-6Al-4V) is celebrated in aerospace for possessing the highest strength-to-density ratio of any metallic element. However, its exceptional hardness makes it notoriously unforgiving to sculpt into delicate jewelry.',
-      'Every PRYSM signet ring and Mobius bangle begins as a solid billet of aerospace bar stock. High-speed multi-axis CNC milling cutters carve each piece to tolerances within 5 microns, followed by thirty hours of progressive diamond paste hand polishing.',
+      'Every ORIEL signet ring and Mobius bangle begins as a solid billet of aerospace bar stock. High-speed multi-axis CNC milling cutters carve each piece to tolerances within 5 microns, followed by thirty hours of progressive diamond paste hand polishing.',
       'The finished object is completely hypoallergenic, impervious to saltwater corrosion, and weighs less than half of equivalent white gold. Over time, it warms quickly to body temperature, feeling like an organic extension of the wrist or hand.',
     ],
   },

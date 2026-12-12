@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           href="/"
           className="font-display text-xl font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus"
         >
-          PRYSM
+          ORIEL
         </Link>
         <Link
           href="/"
@@ -26,7 +26,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="w-full max-w-md">{children}</div>
       </main>
 
-      <footer className="p-6 text-center text-xs text-ink-faint tabular-nums">© 2026 PRYSM</footer>
+      <footer className="p-6 text-center text-xs text-ink-faint tabular-nums">© 2026 ORIEL</footer>
     </div>
   )
 }

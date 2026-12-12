@@ -5,6 +5,7 @@ import { SkipLink } from '@/components/layout/skip-link'
 import { ToastContainer } from '@/components/ui/toast-container'
 import { brand } from '@/config/brand'
 import { env } from '@/config/env'
+import { Analytics } from '@/integration/analytics'
 import { MirrorTryHost } from '@/integration/mirror-try'
 import { StoreHydrator } from '@/stores/hydration'
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         {children}
         <ToastContainer />
         <MirrorTryHost />
+        <Analytics />
       </body>
     </html>
   )
