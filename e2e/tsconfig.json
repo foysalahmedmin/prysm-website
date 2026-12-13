@@ -1,0 +1,12 @@
+{
+  // Playwright loads the specs with these paths. The specs import the catalogue, which reads '@local-catalog': Next
+  // resolves that alias in next.config.ts, Playwright only through tsconfig paths. The e2e server is built without
+  // LOCAL_CATALOG, so the specs read the same empty extra catalogue.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["../src/*"],
+      "@local-catalog": ["../src/data/local-catalog.empty.json"]
+    }
+  }
+}

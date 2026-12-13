@@ -8,6 +8,8 @@ const command = process.env.E2E_DEV
 
 export default defineConfig({
   testDir: './e2e',
+  // Its own paths: the '@local-catalog' alias the specs reach through the catalogue (see e2e/tsconfig.json).
+  tsconfig: './e2e/tsconfig.json',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
