@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env*
+e2e
+test-results
+playwright-report
+# Local try-on photos: never deployed.
+public/images/local
